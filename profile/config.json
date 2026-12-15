@@ -1,0 +1,91 @@
+{
+  "username": "RetxMoodz",
+  "headerName": "RET",
+  "role": "Web-Developer | Windows Internals Learner | Pentester",
+  "location": "",
+  "avatar": "profile/avatar.jpg",
+  "about": [
+    {
+      "message": "building full-stack web apps, APIs, and security tools",
+      "date": "today"
+    },
+    {
+      "message": "exploring Windows internals, memory models, and Win32 APIs",
+      "date": "this week"
+    },
+    {
+      "message": "practicing pentesting workflows and low-level Rust systems",
+      "date": "last week"
+    },
+    {
+      "message": "shipping TypeScript, React, and Python automation services",
+      "date": "Nov 2026"
+    },
+    {
+      "message": "init: web developer, Windows internals learner & pentester",
+      "date": "2026"
+    }
+  ],
+  "stack": [
+    { "name": "TypeScript", "slug": "typescript" },
+    { "name": "JavaScript", "slug": "javascript" },
+    { "name": "React", "slug": "react" },
+    { "name": "Vite", "slug": "vite" },
+    { "name": "Node.js", "slug": "nodedotjs" },
+    { "name": "Express", "slug": "express" },
+    { "name": "Tailwind CSS", "slug": "tailwindcss" },
+    { "name": "HTML5", "slug": "html5" },
+    { "name": "Rust", "slug": "rust" },
+    { "name": "Python", "slug": "python" },
+    { "name": "C++", "slug": "cplusplus" },
+    { "name": "C#", "slug": "csharp" },
+    { "name": "Docker", "slug": "docker" },
+    { "name": "Linux", "slug": "linux" },
+    { "name": "Git", "slug": "git" },
+    { "name": "Windows", "slug": "windows" }
+  ],
+  "projects": [
+    {
+      "name": "Full-Stack Web Engineering",
+      "url": "https://github.com/RetxMoodz",
+      "description": "Modern web applications, REST APIs, and real-time dashboards built with React and TypeScript.",
+      "language": "TypeScript",
+      "tags": ["React", "Express", "Vite"]
+    },
+    {
+      "name": "High-Speed Systems",
+      "url": "https://github.com/RetxMoodz",
+      "description": "Concurrent async networking, low-latency event pipelines, and native binaries written in Rust.",
+      "language": "Rust",
+      "tags": ["Tokio", "Async", "Native"]
+    },
+    {
+      "name": "Windows Internals Lab",
+      "url": "https://github.com/RetxMoodz",
+      "description": "Hands-on research into Win32 APIs, PE structures, process isolation, and OS internals.",
+      "language": "C++",
+      "tags": ["Win32", "Memory", "Internals"]
+    },
+    {
+      "name": "Pentesting & Automation",
+      "url": "https://github.com/RetxMoodz",
+      "description": "Security assessment scripts, API diagnostics, and containerized Python backend tooling.",
+      "language": "Python",
+      "tags": ["Security", "AsyncIO", "Docker"]
+    }
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "slug": "github",
+      "handle": "@RetxMoodz",
+      "url": "https://github.com/RetxMoodz"
+    },
+    {
+      "label": "Email",
+      "slug": "email",
+      "handle": "retinstyle@gmail.com",
+      "url": "mailto:retinstyle@gmail.com"
+    }
+  ]
+}
