@@ -52,7 +52,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/RetxMoodz"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg"><img alt="Full-Stack Web Engineering — Modern web applications, REST APIs, and real-time dashboards built with React and TypeScript." src="profile/cards/project-1-dark.svg" width="49%"></picture></a>
+<a href="https://github.com/RetxMoodz/ascii-studio"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg"><img alt="ASCII.STUDIO — Client-side real-time ASCII portrait studio with optics tuning, glyph ramps, and PNG export." src="profile/cards/project-1-dark.svg" width="49%"></picture></a>
 <a href="https://github.com/RetxMoodz"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg"><img alt="High-Speed Systems — Concurrent async networking, low-latency event pipelines, and native binaries written in Rust." src="profile/cards/project-2-dark.svg" width="49%"></picture></a>
 </p>
 <p align="center">
