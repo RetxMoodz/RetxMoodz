@@ -258,7 +258,7 @@ export async function buildFontCss(textSamples) {
   `;
 }
 
-export function buildPopWavesCss(count, { prefix = 'pw', startPct = 1, spanPct = 22, durPct = 5.5, holdEndPct = 85, clearEndPct = 92, fromScale = 0.35 } = {}) {
+export function buildPopWavesCss(count, { prefix = 'pw', startPct = 44, spanPct = 18, durPct = 5, fromScale = 0.35 } = {}) {
   const rules = [];
   for (let i = 0; i < count; i++) {
     const s = +(startPct + (count > 1 ? (i / (count - 1)) * spanPct : 0)).toFixed(2);
@@ -268,13 +268,13 @@ export function buildPopWavesCss(count, { prefix = 'pw', startPct = 1, spanPct =
       .${prefix}-${i} {
         transform-box: fill-box;
         transform-origin: center;
-        animation: ${prefix}-anim-${i} 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: ${prefix}-anim-${i} 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes ${prefix}-anim-${i} {
-        0%, ${s}% { opacity: 0; transform: scale(${fromScale}); }
+        0%, 37% { opacity: 1; transform: scale(1); }
+        42%, ${s}% { opacity: 0; transform: scale(${fromScale}); }
         ${peak}% { opacity: 1; transform: scale(1.08); }
-        ${e}%, ${holdEndPct}% { opacity: 1; transform: scale(1); }
-        ${clearEndPct}%, 100% { opacity: 0; transform: scale(0.55); }
+        ${e}%, 100% { opacity: 1; transform: scale(1); }
       }
     `);
   }

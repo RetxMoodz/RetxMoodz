@@ -22,156 +22,156 @@
       .pw-0 {
         transform-box: fill-box;
         transform-origin: center;
-        animation: pw-anim-0 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: pw-anim-0 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes pw-anim-0 {
-        0%, 1% { opacity: 0; transform: scale(0.35); }
-        4.25% { opacity: 1; transform: scale(1.08); }
-        6%, 85% { opacity: 1; transform: scale(1); }
-        92%, 100% { opacity: 0; transform: scale(0.55); }
+        0%, 37% { opacity: 1; transform: scale(1); }
+        42%, 44% { opacity: 0; transform: scale(0.35); }
+        46.92% { opacity: 1; transform: scale(1.08); }
+        48.5%, 100% { opacity: 1; transform: scale(1); }
       }
     
 
       .pw-1 {
         transform-box: fill-box;
         transform-origin: center;
-        animation: pw-anim-1 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: pw-anim-1 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes pw-anim-1 {
-        0%, 2.64% { opacity: 0; transform: scale(0.35); }
-        5.89% { opacity: 1; transform: scale(1.08); }
-        7.64%, 85% { opacity: 1; transform: scale(1); }
-        92%, 100% { opacity: 0; transform: scale(0.55); }
+        0%, 37% { opacity: 1; transform: scale(1); }
+        42%, 45.45% { opacity: 0; transform: scale(0.35); }
+        48.38% { opacity: 1; transform: scale(1.08); }
+        49.95%, 100% { opacity: 1; transform: scale(1); }
       }
     
 
       .pw-2 {
         transform-box: fill-box;
         transform-origin: center;
-        animation: pw-anim-2 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: pw-anim-2 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes pw-anim-2 {
-        0%, 4.27% { opacity: 0; transform: scale(0.35); }
-        7.52% { opacity: 1; transform: scale(1.08); }
-        9.27%, 85% { opacity: 1; transform: scale(1); }
-        92%, 100% { opacity: 0; transform: scale(0.55); }
+        0%, 37% { opacity: 1; transform: scale(1); }
+        42%, 46.91% { opacity: 0; transform: scale(0.35); }
+        49.83% { opacity: 1; transform: scale(1.08); }
+        51.41%, 100% { opacity: 1; transform: scale(1); }
       }
     
 
       .pw-3 {
         transform-box: fill-box;
         transform-origin: center;
-        animation: pw-anim-3 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: pw-anim-3 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes pw-anim-3 {
-        0%, 5.91% { opacity: 0; transform: scale(0.35); }
-        9.16% { opacity: 1; transform: scale(1.08); }
-        10.91%, 85% { opacity: 1; transform: scale(1); }
-        92%, 100% { opacity: 0; transform: scale(0.55); }
+        0%, 37% { opacity: 1; transform: scale(1); }
+        42%, 48.36% { opacity: 0; transform: scale(0.35); }
+        51.28% { opacity: 1; transform: scale(1.08); }
+        52.86%, 100% { opacity: 1; transform: scale(1); }
       }
     
 
       .pw-4 {
         transform-box: fill-box;
         transform-origin: center;
-        animation: pw-anim-4 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: pw-anim-4 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes pw-anim-4 {
-        0%, 7.55% { opacity: 0; transform: scale(0.35); }
-        10.8% { opacity: 1; transform: scale(1.08); }
-        12.55%, 85% { opacity: 1; transform: scale(1); }
-        92%, 100% { opacity: 0; transform: scale(0.55); }
+        0%, 37% { opacity: 1; transform: scale(1); }
+        42%, 49.82% { opacity: 0; transform: scale(0.35); }
+        52.74% { opacity: 1; transform: scale(1.08); }
+        54.32%, 100% { opacity: 1; transform: scale(1); }
       }
     
 
       .pw-5 {
         transform-box: fill-box;
         transform-origin: center;
-        animation: pw-anim-5 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: pw-anim-5 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes pw-anim-5 {
-        0%, 9.18% { opacity: 0; transform: scale(0.35); }
-        12.43% { opacity: 1; transform: scale(1.08); }
-        14.18%, 85% { opacity: 1; transform: scale(1); }
-        92%, 100% { opacity: 0; transform: scale(0.55); }
+        0%, 37% { opacity: 1; transform: scale(1); }
+        42%, 51.27% { opacity: 0; transform: scale(0.35); }
+        54.2% { opacity: 1; transform: scale(1.08); }
+        55.77%, 100% { opacity: 1; transform: scale(1); }
       }
     
 
       .pw-6 {
         transform-box: fill-box;
         transform-origin: center;
-        animation: pw-anim-6 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: pw-anim-6 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes pw-anim-6 {
-        0%, 10.82% { opacity: 0; transform: scale(0.35); }
-        14.07% { opacity: 1; transform: scale(1.08); }
-        15.82%, 85% { opacity: 1; transform: scale(1); }
-        92%, 100% { opacity: 0; transform: scale(0.55); }
+        0%, 37% { opacity: 1; transform: scale(1); }
+        42%, 52.73% { opacity: 0; transform: scale(0.35); }
+        55.65% { opacity: 1; transform: scale(1.08); }
+        57.23%, 100% { opacity: 1; transform: scale(1); }
       }
     
 
       .pw-7 {
         transform-box: fill-box;
         transform-origin: center;
-        animation: pw-anim-7 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: pw-anim-7 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes pw-anim-7 {
-        0%, 12.45% { opacity: 0; transform: scale(0.35); }
-        15.7% { opacity: 1; transform: scale(1.08); }
-        17.45%, 85% { opacity: 1; transform: scale(1); }
-        92%, 100% { opacity: 0; transform: scale(0.55); }
+        0%, 37% { opacity: 1; transform: scale(1); }
+        42%, 54.18% { opacity: 0; transform: scale(0.35); }
+        57.1% { opacity: 1; transform: scale(1.08); }
+        58.68%, 100% { opacity: 1; transform: scale(1); }
       }
     
 
       .pw-8 {
         transform-box: fill-box;
         transform-origin: center;
-        animation: pw-anim-8 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: pw-anim-8 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes pw-anim-8 {
-        0%, 14.09% { opacity: 0; transform: scale(0.35); }
-        17.34% { opacity: 1; transform: scale(1.08); }
-        19.09%, 85% { opacity: 1; transform: scale(1); }
-        92%, 100% { opacity: 0; transform: scale(0.55); }
+        0%, 37% { opacity: 1; transform: scale(1); }
+        42%, 55.64% { opacity: 0; transform: scale(0.35); }
+        58.56% { opacity: 1; transform: scale(1.08); }
+        60.14%, 100% { opacity: 1; transform: scale(1); }
       }
     
 
       .pw-9 {
         transform-box: fill-box;
         transform-origin: center;
-        animation: pw-anim-9 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: pw-anim-9 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes pw-anim-9 {
-        0%, 15.73% { opacity: 0; transform: scale(0.35); }
-        18.98% { opacity: 1; transform: scale(1.08); }
-        20.73%, 85% { opacity: 1; transform: scale(1); }
-        92%, 100% { opacity: 0; transform: scale(0.55); }
+        0%, 37% { opacity: 1; transform: scale(1); }
+        42%, 57.09% { opacity: 0; transform: scale(0.35); }
+        60.02% { opacity: 1; transform: scale(1.08); }
+        61.59%, 100% { opacity: 1; transform: scale(1); }
       }
     
 
       .pw-10 {
         transform-box: fill-box;
         transform-origin: center;
-        animation: pw-anim-10 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: pw-anim-10 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes pw-anim-10 {
-        0%, 17.36% { opacity: 0; transform: scale(0.35); }
-        20.61% { opacity: 1; transform: scale(1.08); }
-        22.36%, 85% { opacity: 1; transform: scale(1); }
-        92%, 100% { opacity: 0; transform: scale(0.55); }
+        0%, 37% { opacity: 1; transform: scale(1); }
+        42%, 58.55% { opacity: 0; transform: scale(0.35); }
+        61.47% { opacity: 1; transform: scale(1.08); }
+        63.05%, 100% { opacity: 1; transform: scale(1); }
       }
     
 
       .pw-11 {
         transform-box: fill-box;
         transform-origin: center;
-        animation: pw-anim-11 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: pw-anim-11 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes pw-anim-11 {
-        0%, 19% { opacity: 0; transform: scale(0.35); }
-        22.25% { opacity: 1; transform: scale(1.08); }
-        24%, 85% { opacity: 1; transform: scale(1); }
-        92%, 100% { opacity: 0; transform: scale(0.55); }
+        0%, 37% { opacity: 1; transform: scale(1); }
+        42%, 60% { opacity: 0; transform: scale(0.35); }
+        62.92% { opacity: 1; transform: scale(1.08); }
+        64.5%, 100% { opacity: 1; transform: scale(1); }
       }
     
     }

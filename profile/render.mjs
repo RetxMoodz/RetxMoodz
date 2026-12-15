@@ -78,7 +78,38 @@ async function loadPortraitGrid(avatarRelPath) {
     .raw()
     .toBuffer({ resolveWithObject: true });
 
-  const isBg = (x, y) => x < 0 || y < 0 || x >= size || y >= size || gray[y * size + x] >= 228;
+  // Flood-fill background strictly from outer image borders so bright cheek/skin highlights are never treated as background
+  const bgMask = new Uint8Array(size * size);
+  const queue = [];
+  const trySeed = (x, y) => {
+    const idx = y * size + x;
+    if (!bgMask[idx] && gray[idx] >= 225) {
+      bgMask[idx] = 1;
+      queue.push(idx);
+    }
+  };
+  for (let i = 0; i < size; i++) {
+    trySeed(i, 0);
+    trySeed(i, size - 1);
+    trySeed(0, i);
+    trySeed(size - 1, i);
+  }
+  for (let head = 0; head < queue.length; head++) {
+    const cur = queue[head];
+    const cx = cur % size;
+    const cy = Math.floor(cur / size);
+    for (const [nx, ny] of [[cx - 1, cy], [cx + 1, cy], [cx, cy - 1], [cx, cy + 1]]) {
+      if (nx >= 0 && ny >= 0 && nx < size && ny < size) {
+        const nIdx = ny * size + nx;
+        if (!bgMask[nIdx] && gray[nIdx] >= 225) {
+          bgMask[nIdx] = 1;
+          queue.push(nIdx);
+        }
+      }
+    }
+  }
+
+  const isBg = (x, y) => x < 0 || y < 0 || x >= size || y >= size || bgMask[y * size + x] === 1;
   const grid = [];
   for (let y = 0; y < size; y++) {
     const row = [];
@@ -87,11 +118,12 @@ async function loadPortraitGrid(avatarRelPath) {
       if (isBg(x, y)) {
         row.push(null);
       } else {
+        // Trim only 1px JPEG fringe at exterior border touching outer bgMask (never interior pixels)
         const touchesBg = isBg(x - 1, y) || isBg(x + 1, y) || isBg(x, y - 1) || isBg(x, y + 1);
-        if (touchesBg && lum > 145) {
+        if (touchesBg && lum > 155) {
           row.push(null);
         } else {
-          row.push(Math.max(0, Math.min(1, (lum - 12) / 205)));
+          row.push(Math.max(0, Math.min(1, (lum - 12) / 215)));
         }
       }
     }
@@ -201,51 +233,51 @@ async function renderHeader(config, portraitGrid, theme) {
     `<text class="anim-base fade-role" x="${gX0}" y="330" font-size="${roleSize}" font-weight="700" fill="${theme.text}">${escapeXml(role)}</text>` +
     subSvg;
 
-  // CSS: portrait wave + random graph -> clear -> letter left-to-right + sweep -> hold -> clear
-  let css = buildPopWavesCss(waves, { prefix: 'pw', startPct: 0.5, spanPct: 19, durPct: 5, holdEndPct: 85, clearEndPct: 92 });
+  // CSS: hold finished (0..37%) -> clear + random graph (37..49%) -> portrait ripple + name left-to-right + sweep (49..69%) -> hold (69..100%)
+  let css = buildPopWavesCss(waves, { prefix: 'pw', startPct: 44, spanPct: 16, durPct: 4.5 });
   for (let lvl = 1; lvl <= randLevels; lvl++) {
     css += `
       .bg-lvl-${lvl} {
-        animation: bg-morph-${lvl} 12s ease-in-out infinite;
+        animation: bg-morph-${lvl} 11s ease-in-out infinite;
       }
       @keyframes bg-morph-${lvl} {
-        0%, 6% { fill: ${theme.squares[lvl]}; }
-        16%, 86% { fill: ${theme.squares[0]}; }
-        93%, 100% { fill: ${theme.squares[lvl]}; }
+        0%, 38% { fill: ${theme.squares[0]}; }
+        43%, 49% { fill: ${theme.squares[lvl]}; }
+        58%, 100% { fill: ${theme.squares[0]}; }
       }
     `;
   }
   for (let c = 0; c < gridCols; c++) {
-    const tOn = +(8 + (c / Math.max(1, gridCols - 1)) * 11).toFixed(2);
-    const tSw = +(21 + (c / Math.max(1, gridCols - 1)) * 9).toFixed(2);
+    const tOn = +(48 + (c / Math.max(1, gridCols - 1)) * 9.5).toFixed(2);
+    const tSw = +(60 + (c / Math.max(1, gridCols - 1)) * 7).toFixed(2);
     css += `
       .let-col-${c} {
         transform-box: fill-box;
         transform-origin: center;
-        animation: let-c-${c} 12s ease-out infinite;
+        animation: let-c-${c} 11s ease-out infinite;
       }
       @keyframes let-c-${c} {
-        0%, ${tOn}% { opacity: 0; transform: scale(0.3); fill: ${theme.accentBright}; }
-        ${(tOn + 3.5).toFixed(2)}% { opacity: 1; transform: scale(1.08); fill: ${theme.accentBright}; }
-        ${(tOn + 5.5).toFixed(2)}% { opacity: 1; transform: scale(1); fill: ${theme.accentBright}; }
+        0%, 37% { opacity: 1; transform: scale(1); fill: ${theme.accentBright}; }
+        42%, ${tOn}% { opacity: 0; transform: scale(0.3); fill: ${theme.accentBright}; }
+        ${(tOn + 3).toFixed(2)}% { opacity: 1; transform: scale(1.08); fill: ${theme.accentBright}; }
+        ${(tOn + 5).toFixed(2)}% { opacity: 1; transform: scale(1); fill: ${theme.accentBright}; }
         ${tSw}% { opacity: 1; transform: scale(1.1); fill: ${theme.sweepHighlight}; }
-        ${(tSw + 4.5).toFixed(2)}%, 85% { opacity: 1; transform: scale(1); fill: ${theme.accentBright}; }
-        91%, 100% { opacity: 0; transform: scale(0.45); fill: ${theme.accentBright}; }
+        ${(tSw + 4).toFixed(2)}%, 100% { opacity: 1; transform: scale(1); fill: ${theme.accentBright}; }
       }
     `;
   }
   css += `
-    .fade-role { animation: fade-txt-1 12s ease-out infinite; }
-    .fade-sub { animation: fade-txt-2 12s ease-out infinite; }
+    .fade-role { animation: fade-txt-1 11s ease-out infinite; }
+    .fade-sub { animation: fade-txt-2 11s ease-out infinite; }
     @keyframes fade-txt-1 {
-      0%, 10% { opacity: 0; transform: translateY(6px); }
-      20%, 85% { opacity: 1; transform: translateY(0); }
-      92%, 100% { opacity: 0; transform: translateY(4px); }
+      0%, 37% { opacity: 1; transform: translateY(0); }
+      42%, 50% { opacity: 0; transform: translateY(6px); }
+      58%, 100% { opacity: 1; transform: translateY(0); }
     }
     @keyframes fade-txt-2 {
-      0%, 14% { opacity: 0; transform: translateY(6px); }
-      24%, 85% { opacity: 1; transform: translateY(0); }
-      92%, 100% { opacity: 0; transform: translateY(4px); }
+      0%, 37% { opacity: 1; transform: translateY(0); }
+      42%, 53% { opacity: 0; transform: translateY(6px); }
+      61%, 100% { opacity: 1; transform: translateY(0); }
     }
   `;
 
@@ -269,12 +301,12 @@ async function renderAbout(config, theme) {
     .branch-line {
       stroke-dasharray: ${lineLen};
       stroke-dashoffset: 0;
-      animation: draw-branch 12s ease-out infinite;
+      animation: draw-branch 11s ease-out infinite;
     }
     @keyframes draw-branch {
-      0%, 2% { stroke-dashoffset: ${lineLen}; opacity: 0.3; }
-      24%, 85% { stroke-dashoffset: 0; opacity: 1; }
-      92%, 100% { stroke-dashoffset: ${lineLen}; opacity: 0; }
+      0%, 37% { stroke-dashoffset: 0; opacity: 1; }
+      42%, 44% { stroke-dashoffset: ${lineLen}; opacity: 0.2; }
+      63%, 100% { stroke-dashoffset: 0; opacity: 1; }
     }
   `;
 
@@ -300,14 +332,14 @@ async function renderAbout(config, theme) {
       `<text x="1244" y="${cy}" text-anchor="end" font-size="13.5" font-weight="400" fill="${theme.muted}">${escapeXml(c.date)}</text>` +
       `</g>`;
 
-    const t0 = +(2 + idx * 4).toFixed(2);
-    const t1 = +(t0 + 6).toFixed(2);
+    const t0 = +(44 + idx * 3.5).toFixed(2);
+    const t1 = +(t0 + 5.5).toFixed(2);
     css += `
-      .c-row-${idx} { animation: crow-${idx} 12s ease-out infinite; }
+      .c-row-${idx} { animation: crow-${idx} 11s ease-out infinite; }
       @keyframes crow-${idx} {
-        0%, ${t0}% { opacity: 0; transform: translateX(-10px); }
-        ${t1}%, 85% { opacity: 1; transform: translateX(0); }
-        92%, 100% { opacity: 0; transform: translateX(-6px); }
+        0%, 37% { opacity: 1; transform: translateX(0); }
+        42%, ${t0}% { opacity: 0; transform: translateX(-10px); }
+        ${t1}%, 100% { opacity: 1; transform: translateX(0); }
       }
     `;
   });
@@ -351,20 +383,20 @@ async function renderStack(config, theme) {
       `<text x="${tx + tileW / 2}" y="${ty + 82}" text-anchor="middle" font-size="12.5" font-weight="400" fill="${theme.text}">${escapeXml(item.name)}</text>` +
       `</g>`;
 
-    const t0 = +(1 + i * 1.4).toFixed(2);
-    const tMid = +(t0 + 3.2).toFixed(2);
-    const t1 = +(t0 + 5.5).toFixed(2);
+    const t0 = +(44 + i * 1.1).toFixed(2);
+    const tMid = +(t0 + 3).toFixed(2);
+    const t1 = +(t0 + 5).toFixed(2);
     css += `
       .tile-${i} {
         transform-box: fill-box;
         transform-origin: center;
-        animation: flip-${i} 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: flip-${i} 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes flip-${i} {
-        0%, ${t0}% { opacity: 0; transform: scaleX(0.08) scaleY(0.88); }
+        0%, 37% { opacity: 1; transform: scaleX(1) scaleY(1); }
+        42%, ${t0}% { opacity: 0; transform: scaleX(0.12) scaleY(0.88); }
         ${tMid}% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
-        ${t1}%, 85% { opacity: 1; transform: scaleX(1) scaleY(1); }
-        92%, 100% { opacity: 0; transform: scaleX(0.25) scaleY(0.9); }
+        ${t1}%, 100% { opacity: 1; transform: scaleX(1) scaleY(1); }
       }
     `;
   });
@@ -408,13 +440,13 @@ async function renderStats(stats, isSample, theme) {
     if (count === 0) {
       const by = baseY - blockH;
       towersSvg += `<rect class="anim-base blk-${blockIndex}" x="${bx}" y="${by}" width="${blockW}" height="${blockH}" rx="4" fill="${theme.squares[0]}" stroke="${theme.cardBorder}" stroke-width="1"/>`;
-      const t0 = +(2 + colIdx * 3.5).toFixed(2);
+      const t0 = +(44 + colIdx * 3).toFixed(2);
       css += `
-        .blk-${blockIndex} { animation: drop-${blockIndex} 12s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+        .blk-${blockIndex} { animation: drop-${blockIndex} 11s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
         @keyframes drop-${blockIndex} {
-          0%, ${t0}% { opacity: 0; transform: translateY(-16px); }
-          ${(t0 + 6).toFixed(2)}%, 85% { opacity: 1; transform: translateY(0); }
-          92%, 100% { opacity: 0; transform: translateY(6px); }
+          0%, 37% { opacity: 1; transform: translateY(0); }
+          42%, ${t0}% { opacity: 0; transform: translateY(-16px); }
+          ${(t0 + 5).toFixed(2)}%, 100% { opacity: 1; transform: translateY(0); }
         }
       `;
       blockIndex++;
@@ -423,15 +455,15 @@ async function renderStats(stats, isSample, theme) {
         const by = baseY - (b + 1) * blockH - b * gapY;
         const shadeIdx = Math.min(4, 2 + Math.floor((b / Math.max(1, count - 1)) * 2.4));
         towersSvg += `<rect class="anim-base blk-${blockIndex}" x="${bx}" y="${by}" width="${blockW}" height="${blockH}" rx="4" fill="${theme.squares[shadeIdx]}"/>`;
-        const t0 = +(1.5 + colIdx * 3.2 + b * 1.1).toFixed(2);
-        const t1 = +(t0 + 5).toFixed(2);
+        const t0 = +(44 + colIdx * 2.8 + b * 1).toFixed(2);
+        const t1 = +(t0 + 4.5).toFixed(2);
         css += `
-          .blk-${blockIndex} { animation: drop-${blockIndex} 12s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+          .blk-${blockIndex} { animation: drop-${blockIndex} 11s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
           @keyframes drop-${blockIndex} {
-            0%, ${t0}% { opacity: 0; transform: translateY(-22px); }
-            ${(t0 + 3.4).toFixed(2)}% { opacity: 1; transform: translateY(2px); }
-            ${t1}%, 85% { opacity: 1; transform: translateY(0); }
-            92%, 100% { opacity: 0; transform: translateY(6px); }
+            0%, 37% { opacity: 1; transform: translateY(0); }
+            42%, ${t0}% { opacity: 0; transform: translateY(-20px); }
+            ${(t0 + 3).toFixed(2)}% { opacity: 1; transform: translateY(2px); }
+            ${t1}%, 100% { opacity: 1; transform: translateY(0); }
           }
         `;
         blockIndex++;
@@ -444,13 +476,13 @@ async function renderStats(stats, isSample, theme) {
       `<text class="anim-base stat-val-${colIdx}" x="${cx}" y="${valY}" text-anchor="middle" font-size="16" font-weight="700" fill="${theme.text}">${item.val}</text>` +
       `<text x="${cx}" y="328" text-anchor="middle" font-size="12.5" font-weight="400" fill="${theme.muted}">${item.label}</text>`;
 
-    const vt0 = +(5 + colIdx * 3.2).toFixed(2);
+    const vt0 = +(47 + colIdx * 2.8).toFixed(2);
     css += `
-      .stat-val-${colIdx} { animation: sval-${colIdx} 12s ease-out infinite; }
+      .stat-val-${colIdx} { animation: sval-${colIdx} 11s ease-out infinite; }
       @keyframes sval-${colIdx} {
-        0%, ${vt0}% { opacity: 0; transform: translateY(-6px); }
-        ${(vt0 + 5).toFixed(2)}%, 85% { opacity: 1; transform: translateY(0); }
-        92%, 100% { opacity: 0; }
+        0%, 37% { opacity: 1; transform: translateY(0); }
+        42%, ${vt0}% { opacity: 0; transform: translateY(-6px); }
+        ${(vt0 + 4.5).toFixed(2)}%, 100% { opacity: 1; transform: translateY(0); }
       }
     `;
   });
@@ -518,7 +550,7 @@ async function renderLanguages(languages, isSample, theme) {
 
   let legendSvg = '';
   let textUsed = 'languages 10x10 breakdown' + (isSample ? 'Sample data' : '');
-  let css = buildPopWavesCss(waves, { prefix: 'pw', startPct: 1, spanPct: 20, durPct: 4.5, holdEndPct: 85, clearEndPct: 92 });
+  let css = buildPopWavesCss(waves, { prefix: 'pw', startPct: 44, spanPct: 18, durPct: 4.5 });
 
   allocated.forEach((lang, idx) => {
     const ly = 104 + idx * 42;
@@ -531,13 +563,13 @@ async function renderLanguages(languages, isSample, theme) {
       `<text x="334" y="${ly}" font-size="14" font-weight="400" fill="${theme.text}">${escapeXml(lang.name)}</text>` +
       `<text x="594" y="${ly}" text-anchor="end" font-size="14" font-weight="700" fill="${theme.muted}">${pctStr}</text>` +
       `</g>`;
-    const t0 = +(3 + idx * 3).toFixed(2);
+    const t0 = +(46 + idx * 2.8).toFixed(2);
     css += `
-      .leg-${idx} { animation: leg-${idx} 12s ease-out infinite; }
+      .leg-${idx} { animation: leg-${idx} 11s ease-out infinite; }
       @keyframes leg-${idx} {
-        0%, ${t0}% { opacity: 0; transform: translateX(8px); }
-        ${(t0 + 5).toFixed(2)}%, 85% { opacity: 1; transform: translateX(0); }
-        92%, 100% { opacity: 0; }
+        0%, 37% { opacity: 1; transform: translateX(0); }
+        42%, ${t0}% { opacity: 0; transform: translateX(8px); }
+        ${(t0 + 4.5).toFixed(2)}%, 100% { opacity: 1; transform: translateX(0); }
       }
     `;
   });
@@ -596,23 +628,23 @@ async function renderStreak(calendar, isSample, theme) {
       const streakOrder = longestMap.get(day.date);
       if (streakOrder !== undefined && longestDates.length > 0) {
         const cls = `st-day-${streakOrder}`;
-        const tLight = +(18 + (streakOrder / Math.max(1, longestDates.length - 1)) * 10).toFixed(2);
+        const tLight = +(56 + (streakOrder / Math.max(1, longestDates.length - 1)) * 9).toFixed(2);
         const fillBase = theme.squares[lvl];
         const fillHi = theme.accentBright;
         cellsSvg += `<rect class="anim-base ${cls}" x="${wx}" y="${cy}" width="${sq}" height="${sq}" rx="3" fill="${fillHi}"/>`;
-        const wStart = Math.max(0.5, wave * 0.7);
+        const wStart = +(43 + wave * 0.45).toFixed(2);
         streakHighlightCss += `
           .${cls} {
             transform-box: fill-box;
             transform-origin: center;
-            animation: ${cls}-anim 12s ease-out infinite;
+            animation: ${cls}-anim 11s ease-out infinite;
           }
           @keyframes ${cls}-anim {
-            0%, ${wStart.toFixed(2)}% { opacity: 0; transform: scale(0.3); fill: ${fillBase}; }
-            ${(wStart + 4).toFixed(2)}%, ${tLight}% { opacity: 1; transform: scale(1); fill: ${fillBase}; }
+            0%, 37% { opacity: 1; transform: scale(1); fill: ${fillHi}; }
+            41%, ${wStart}% { opacity: 0; transform: scale(0.3); fill: ${fillBase}; }
+            ${(wStart + 3.5).toFixed(2)}%, ${tLight}% { opacity: 1; transform: scale(1); fill: ${fillBase}; }
             ${(tLight + 2.5).toFixed(2)}% { opacity: 1; transform: scale(1.22); fill: ${theme.sweepHighlight}; }
-            ${(tLight + 5.5).toFixed(2)}%, 85% { opacity: 1; transform: scale(1); fill: ${fillHi}; }
-            92%, 100% { opacity: 0; transform: scale(0.5); fill: ${fillBase}; }
+            ${(tLight + 5).toFixed(2)}%, 100% { opacity: 1; transform: scale(1); fill: ${fillHi}; }
           }
         `;
       } else {
@@ -634,7 +666,7 @@ async function renderStreak(calendar, isSample, theme) {
   textUsed += spanLabel;
   legendSvg += `<text x="36" y="${legY + 11}" font-size="12" fill="${theme.muted}">${escapeXml(spanLabel)}</text>`;
 
-  // 3 right-hand stat panels
+  const fmtDays = (n) => `${n} ${n === 1 ? 'day' : 'days'}`;
   const metrics = [
     {
       label: 'Total Contributions',
@@ -643,14 +675,14 @@ async function renderStreak(calendar, isSample, theme) {
     },
     {
       label: 'Current Streak',
-      value: `${calendar.currentStreak?.length ?? 0} days`,
+      value: fmtDays(calendar.currentStreak?.length ?? 0),
       sub: calendar.currentStreak?.length
         ? formatDateRange(calendar.currentStreak.start, calendar.currentStreak.end)
         : 'No active streak today',
     },
     {
       label: 'Longest Streak',
-      value: `${calendar.longestStreak?.length ?? 0} days`,
+      value: fmtDays(calendar.longestStreak?.length ?? 0),
       sub: calendar.longestStreak?.length
         ? formatDateRange(calendar.longestStreak.start, calendar.longestStreak.end)
         : 'No streak recorded yet',
@@ -659,7 +691,7 @@ async function renderStreak(calendar, isSample, theme) {
 
   let metricsSvg = '';
   let css =
-    buildPopWavesCss(waves, { prefix: 'pw', startPct: 0.5, spanPct: 16, durPct: 4.5, holdEndPct: 85, clearEndPct: 92 }) +
+    buildPopWavesCss(waves, { prefix: 'pw', startPct: 43, spanPct: 16, durPct: 4.5 }) +
     streakHighlightCss;
 
   metrics.forEach((m, i) => {
@@ -675,13 +707,13 @@ async function renderStreak(calendar, isSample, theme) {
       `<text x="${mx + 18}" y="${my + 52}" font-size="20" font-weight="700" fill="${theme.text}">${escapeXml(m.value)}</text>` +
       `<text x="${mx + mw - 16}" y="${my + 51}" text-anchor="end" font-size="11" font-weight="400" fill="${theme.muted}">${escapeXml(m.sub)}</text>` +
       `</g>`;
-    const t0 = +(6 + i * 4).toFixed(2);
+    const t0 = +(46 + i * 3.5).toFixed(2);
     css += `
-      .met-${i} { animation: met-${i} 12s ease-out infinite; }
+      .met-${i} { animation: met-${i} 11s ease-out infinite; }
       @keyframes met-${i} {
-        0%, ${t0}% { opacity: 0; transform: translateX(10px); }
-        ${(t0 + 5).toFixed(2)}%, 85% { opacity: 1; transform: translateX(0); }
-        92%, 100% { opacity: 0; }
+        0%, 37% { opacity: 1; transform: translateX(0); }
+        42%, ${t0}% { opacity: 0; transform: translateX(10px); }
+        ${(t0 + 5).toFixed(2)}%, 100% { opacity: 1; transform: translateX(0); }
       }
     `;
   });
@@ -707,7 +739,7 @@ async function renderProjectsHeader(theme) {
     const shade = theme.squares[1 + (i % 4)];
     sqSvg += `<rect class="anim-base pw-${i}" x="${sx}" y="27" width="12" height="12" rx="3" fill="${shade}"/>`;
   }
-  const css = buildPopWavesCss(sqCount, { prefix: 'pw', startPct: 1, spanPct: 18, durPct: 5, holdEndPct: 85, clearEndPct: 92 });
+  const css = buildPopWavesCss(sqCount, { prefix: 'pw', startPct: 44, spanPct: 16, durPct: 4.5 });
   const body = cardHeader(36, 39, 'projects', 'ls ~/focus', theme) + sqSvg;
   return wrapSvg({ width, height, theme, body, css, textUsed: 'projects ls ~/focus' });
 }
@@ -748,13 +780,13 @@ async function renderProjectCard(project, idx, theme) {
   }
 
   const css =
-    buildPopWavesCss(6, { prefix: 'pw', startPct: 1 + idx * 1.5, spanPct: 16, durPct: 5, holdEndPct: 85, clearEndPct: 92 }) +
+    buildPopWavesCss(6, { prefix: 'pw', startPct: 44 + idx * 1.5, spanPct: 14, durPct: 4.5 }) +
     `
-      .proj-title { animation: ptitle-${idx} 12s ease-out infinite; }
+      .proj-title { animation: ptitle-${idx} 11s ease-out infinite; }
       @keyframes ptitle-${idx} {
-        0%, ${(1 + idx * 1.5).toFixed(2)}% { opacity: 0; transform: translateX(-6px); }
-        ${(7 + idx * 1.5).toFixed(2)}%, 85% { opacity: 1; transform: translateX(0); }
-        92%, 100% { opacity: 0; }
+        0%, 37% { opacity: 1; transform: translateX(0); }
+        42%, ${(44 + idx * 1.5).toFixed(2)}% { opacity: 0; transform: translateX(-6px); }
+        ${(49.5 + idx * 1.5).toFixed(2)}%, 100% { opacity: 1; transform: translateX(0); }
       }
     `;
 
@@ -795,7 +827,7 @@ async function renderLinkCard(link, idx, totalLinks, theme) {
     accSquares += `<rect class="anim-base pw-${i}" x="${sqStart + i * 11}" y="44" width="8" height="8" rx="2" fill="${theme.squares[i + 1]}"/>`;
   }
 
-  const css = buildPopWavesCss(4, { prefix: 'pw', startPct: 2 + idx * 2, spanPct: 14, durPct: 5, holdEndPct: 85, clearEndPct: 92 });
+  const css = buildPopWavesCss(4, { prefix: 'pw', startPct: 44 + idx * 2, spanPct: 14, durPct: 4.5 });
   const body =
     iconBox +
     `<text x="92" y="${labelY}" font-size="16" font-weight="700" fill="${theme.text}">${escapeXml(link.label)}</text>` +
@@ -824,13 +856,13 @@ async function renderFooter(theme) {
   }
 
   const css =
-    buildPopWavesCss(barCount, { prefix: 'pw', startPct: 1, spanPct: 24, durPct: 3.5, holdEndPct: 85, clearEndPct: 92 }) +
+    buildPopWavesCss(barCount, { prefix: 'pw', startPct: 43, spanPct: 20, durPct: 3.5 }) +
     `
-      .done-msg { animation: done-pop 12s ease-out infinite; }
+      .done-msg { animation: done-pop 11s ease-out infinite; }
       @keyframes done-pop {
-        0%, 24% { opacity: 0; transform: translateX(8px); }
-        30%, 85% { opacity: 1; transform: translateX(0); }
-        92%, 100% { opacity: 0; }
+        0%, 37% { opacity: 1; transform: translateX(0); }
+        42%, 62% { opacity: 0; transform: translateX(8px); }
+        67%, 100% { opacity: 1; transform: translateX(0); }
       }
     `;
 
@@ -867,7 +899,7 @@ function pictureTag({ darkFile, lightFile, alt, width, href }) {
     `  <img alt="${escapeXml(alt)}" src="profile/cards/${darkFile}" width="${width}">\n` +
     `</picture>`;
   if (href) {
-    return `<a href="${escapeXml(href)}">\n${pic}\n</a>`;
+    return `<a href="${escapeXml(href)}">${pic.replace(/\n\s*/g, '')}</a>`;
   }
   return pic;
 }

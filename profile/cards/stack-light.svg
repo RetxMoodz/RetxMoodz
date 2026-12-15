@@ -22,193 +22,193 @@
       .tile-0 {
         transform-box: fill-box;
         transform-origin: center;
-        animation: flip-0 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: flip-0 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes flip-0 {
-        0%, 1% { opacity: 0; transform: scaleX(0.08) scaleY(0.88); }
-        4.2% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
-        6.5%, 85% { opacity: 1; transform: scaleX(1) scaleY(1); }
-        92%, 100% { opacity: 0; transform: scaleX(0.25) scaleY(0.9); }
+        0%, 37% { opacity: 1; transform: scaleX(1) scaleY(1); }
+        42%, 44% { opacity: 0; transform: scaleX(0.12) scaleY(0.88); }
+        47% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
+        49%, 100% { opacity: 1; transform: scaleX(1) scaleY(1); }
       }
     
       .tile-1 {
         transform-box: fill-box;
         transform-origin: center;
-        animation: flip-1 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: flip-1 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes flip-1 {
-        0%, 2.4% { opacity: 0; transform: scaleX(0.08) scaleY(0.88); }
-        5.6% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
-        7.9%, 85% { opacity: 1; transform: scaleX(1) scaleY(1); }
-        92%, 100% { opacity: 0; transform: scaleX(0.25) scaleY(0.9); }
+        0%, 37% { opacity: 1; transform: scaleX(1) scaleY(1); }
+        42%, 45.1% { opacity: 0; transform: scaleX(0.12) scaleY(0.88); }
+        48.1% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
+        50.1%, 100% { opacity: 1; transform: scaleX(1) scaleY(1); }
       }
     
       .tile-2 {
         transform-box: fill-box;
         transform-origin: center;
-        animation: flip-2 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: flip-2 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes flip-2 {
-        0%, 3.8% { opacity: 0; transform: scaleX(0.08) scaleY(0.88); }
-        7% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
-        9.3%, 85% { opacity: 1; transform: scaleX(1) scaleY(1); }
-        92%, 100% { opacity: 0; transform: scaleX(0.25) scaleY(0.9); }
+        0%, 37% { opacity: 1; transform: scaleX(1) scaleY(1); }
+        42%, 46.2% { opacity: 0; transform: scaleX(0.12) scaleY(0.88); }
+        49.2% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
+        51.2%, 100% { opacity: 1; transform: scaleX(1) scaleY(1); }
       }
     
       .tile-3 {
         transform-box: fill-box;
         transform-origin: center;
-        animation: flip-3 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: flip-3 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes flip-3 {
-        0%, 5.2% { opacity: 0; transform: scaleX(0.08) scaleY(0.88); }
-        8.4% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
-        10.7%, 85% { opacity: 1; transform: scaleX(1) scaleY(1); }
-        92%, 100% { opacity: 0; transform: scaleX(0.25) scaleY(0.9); }
+        0%, 37% { opacity: 1; transform: scaleX(1) scaleY(1); }
+        42%, 47.3% { opacity: 0; transform: scaleX(0.12) scaleY(0.88); }
+        50.3% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
+        52.3%, 100% { opacity: 1; transform: scaleX(1) scaleY(1); }
       }
     
       .tile-4 {
         transform-box: fill-box;
         transform-origin: center;
-        animation: flip-4 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: flip-4 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes flip-4 {
-        0%, 6.6% { opacity: 0; transform: scaleX(0.08) scaleY(0.88); }
-        9.8% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
-        12.1%, 85% { opacity: 1; transform: scaleX(1) scaleY(1); }
-        92%, 100% { opacity: 0; transform: scaleX(0.25) scaleY(0.9); }
+        0%, 37% { opacity: 1; transform: scaleX(1) scaleY(1); }
+        42%, 48.4% { opacity: 0; transform: scaleX(0.12) scaleY(0.88); }
+        51.4% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
+        53.4%, 100% { opacity: 1; transform: scaleX(1) scaleY(1); }
       }
     
       .tile-5 {
         transform-box: fill-box;
         transform-origin: center;
-        animation: flip-5 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: flip-5 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes flip-5 {
-        0%, 8% { opacity: 0; transform: scaleX(0.08) scaleY(0.88); }
-        11.2% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
-        13.5%, 85% { opacity: 1; transform: scaleX(1) scaleY(1); }
-        92%, 100% { opacity: 0; transform: scaleX(0.25) scaleY(0.9); }
+        0%, 37% { opacity: 1; transform: scaleX(1) scaleY(1); }
+        42%, 49.5% { opacity: 0; transform: scaleX(0.12) scaleY(0.88); }
+        52.5% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
+        54.5%, 100% { opacity: 1; transform: scaleX(1) scaleY(1); }
       }
     
       .tile-6 {
         transform-box: fill-box;
         transform-origin: center;
-        animation: flip-6 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: flip-6 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes flip-6 {
-        0%, 9.4% { opacity: 0; transform: scaleX(0.08) scaleY(0.88); }
-        12.6% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
-        14.9%, 85% { opacity: 1; transform: scaleX(1) scaleY(1); }
-        92%, 100% { opacity: 0; transform: scaleX(0.25) scaleY(0.9); }
+        0%, 37% { opacity: 1; transform: scaleX(1) scaleY(1); }
+        42%, 50.6% { opacity: 0; transform: scaleX(0.12) scaleY(0.88); }
+        53.6% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
+        55.6%, 100% { opacity: 1; transform: scaleX(1) scaleY(1); }
       }
     
       .tile-7 {
         transform-box: fill-box;
         transform-origin: center;
-        animation: flip-7 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: flip-7 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes flip-7 {
-        0%, 10.8% { opacity: 0; transform: scaleX(0.08) scaleY(0.88); }
-        14% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
-        16.3%, 85% { opacity: 1; transform: scaleX(1) scaleY(1); }
-        92%, 100% { opacity: 0; transform: scaleX(0.25) scaleY(0.9); }
+        0%, 37% { opacity: 1; transform: scaleX(1) scaleY(1); }
+        42%, 51.7% { opacity: 0; transform: scaleX(0.12) scaleY(0.88); }
+        54.7% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
+        56.7%, 100% { opacity: 1; transform: scaleX(1) scaleY(1); }
       }
     
       .tile-8 {
         transform-box: fill-box;
         transform-origin: center;
-        animation: flip-8 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: flip-8 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes flip-8 {
-        0%, 12.2% { opacity: 0; transform: scaleX(0.08) scaleY(0.88); }
-        15.4% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
-        17.7%, 85% { opacity: 1; transform: scaleX(1) scaleY(1); }
-        92%, 100% { opacity: 0; transform: scaleX(0.25) scaleY(0.9); }
+        0%, 37% { opacity: 1; transform: scaleX(1) scaleY(1); }
+        42%, 52.8% { opacity: 0; transform: scaleX(0.12) scaleY(0.88); }
+        55.8% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
+        57.8%, 100% { opacity: 1; transform: scaleX(1) scaleY(1); }
       }
     
       .tile-9 {
         transform-box: fill-box;
         transform-origin: center;
-        animation: flip-9 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: flip-9 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes flip-9 {
-        0%, 13.6% { opacity: 0; transform: scaleX(0.08) scaleY(0.88); }
-        16.8% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
-        19.1%, 85% { opacity: 1; transform: scaleX(1) scaleY(1); }
-        92%, 100% { opacity: 0; transform: scaleX(0.25) scaleY(0.9); }
+        0%, 37% { opacity: 1; transform: scaleX(1) scaleY(1); }
+        42%, 53.9% { opacity: 0; transform: scaleX(0.12) scaleY(0.88); }
+        56.9% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
+        58.9%, 100% { opacity: 1; transform: scaleX(1) scaleY(1); }
       }
     
       .tile-10 {
         transform-box: fill-box;
         transform-origin: center;
-        animation: flip-10 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: flip-10 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes flip-10 {
-        0%, 15% { opacity: 0; transform: scaleX(0.08) scaleY(0.88); }
-        18.2% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
-        20.5%, 85% { opacity: 1; transform: scaleX(1) scaleY(1); }
-        92%, 100% { opacity: 0; transform: scaleX(0.25) scaleY(0.9); }
+        0%, 37% { opacity: 1; transform: scaleX(1) scaleY(1); }
+        42%, 55% { opacity: 0; transform: scaleX(0.12) scaleY(0.88); }
+        58% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
+        60%, 100% { opacity: 1; transform: scaleX(1) scaleY(1); }
       }
     
       .tile-11 {
         transform-box: fill-box;
         transform-origin: center;
-        animation: flip-11 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: flip-11 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes flip-11 {
-        0%, 16.4% { opacity: 0; transform: scaleX(0.08) scaleY(0.88); }
-        19.6% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
-        21.9%, 85% { opacity: 1; transform: scaleX(1) scaleY(1); }
-        92%, 100% { opacity: 0; transform: scaleX(0.25) scaleY(0.9); }
+        0%, 37% { opacity: 1; transform: scaleX(1) scaleY(1); }
+        42%, 56.1% { opacity: 0; transform: scaleX(0.12) scaleY(0.88); }
+        59.1% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
+        61.1%, 100% { opacity: 1; transform: scaleX(1) scaleY(1); }
       }
     
       .tile-12 {
         transform-box: fill-box;
         transform-origin: center;
-        animation: flip-12 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: flip-12 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes flip-12 {
-        0%, 17.8% { opacity: 0; transform: scaleX(0.08) scaleY(0.88); }
-        21% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
-        23.3%, 85% { opacity: 1; transform: scaleX(1) scaleY(1); }
-        92%, 100% { opacity: 0; transform: scaleX(0.25) scaleY(0.9); }
+        0%, 37% { opacity: 1; transform: scaleX(1) scaleY(1); }
+        42%, 57.2% { opacity: 0; transform: scaleX(0.12) scaleY(0.88); }
+        60.2% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
+        62.2%, 100% { opacity: 1; transform: scaleX(1) scaleY(1); }
       }
     
       .tile-13 {
         transform-box: fill-box;
         transform-origin: center;
-        animation: flip-13 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: flip-13 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes flip-13 {
-        0%, 19.2% { opacity: 0; transform: scaleX(0.08) scaleY(0.88); }
-        22.4% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
-        24.7%, 85% { opacity: 1; transform: scaleX(1) scaleY(1); }
-        92%, 100% { opacity: 0; transform: scaleX(0.25) scaleY(0.9); }
+        0%, 37% { opacity: 1; transform: scaleX(1) scaleY(1); }
+        42%, 58.3% { opacity: 0; transform: scaleX(0.12) scaleY(0.88); }
+        61.3% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
+        63.3%, 100% { opacity: 1; transform: scaleX(1) scaleY(1); }
       }
     
       .tile-14 {
         transform-box: fill-box;
         transform-origin: center;
-        animation: flip-14 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: flip-14 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes flip-14 {
-        0%, 20.6% { opacity: 0; transform: scaleX(0.08) scaleY(0.88); }
-        23.8% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
-        26.1%, 85% { opacity: 1; transform: scaleX(1) scaleY(1); }
-        92%, 100% { opacity: 0; transform: scaleX(0.25) scaleY(0.9); }
+        0%, 37% { opacity: 1; transform: scaleX(1) scaleY(1); }
+        42%, 59.4% { opacity: 0; transform: scaleX(0.12) scaleY(0.88); }
+        62.4% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
+        64.4%, 100% { opacity: 1; transform: scaleX(1) scaleY(1); }
       }
     
       .tile-15 {
         transform-box: fill-box;
         transform-origin: center;
-        animation: flip-15 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        animation: flip-15 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       @keyframes flip-15 {
-        0%, 22% { opacity: 0; transform: scaleX(0.08) scaleY(0.88); }
-        25.2% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
-        27.5%, 85% { opacity: 1; transform: scaleX(1) scaleY(1); }
-        92%, 100% { opacity: 0; transform: scaleX(0.25) scaleY(0.9); }
+        0%, 37% { opacity: 1; transform: scaleX(1) scaleY(1); }
+        42%, 60.5% { opacity: 0; transform: scaleX(0.12) scaleY(0.88); }
+        63.5% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
+        65.5%, 100% { opacity: 1; transform: scaleX(1) scaleY(1); }
       }
     
     }
