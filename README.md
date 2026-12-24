@@ -2,7 +2,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg">
-  <img alt="RET — Web-Developer | Windows Internals Learner | Pentester" src="profile/cards/header-dark.svg" width="100%">
+  <img alt="RET — Systems Developer | Windows Internals | Security Research" src="profile/cards/header-dark.svg" width="100%">
 </picture>
 </p>
 
@@ -52,12 +52,12 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/RetxMoodz/ascii-studio"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg"><img alt="ASCII.STUDIO — Client-side real-time ASCII portrait studio with optics tuning, glyph ramps, and PNG export." src="profile/cards/project-1-dark.svg" width="49%"></picture></a>
-<a href="https://github.com/RetxMoodz"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg"><img alt="High-Speed Systems — Concurrent async networking, low-latency event pipelines, and native binaries written in Rust." src="profile/cards/project-2-dark.svg" width="49%"></picture></a>
+<a href="https://github.com/RetxMoodz/open-ghost"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg"><img alt="Open Ghost — Electron + OpenCode desktop workspace with automatic limit reset and WARP rotation." src="profile/cards/project-1-dark.svg" width="49%"></picture></a>
+<a href="https://github.com/RetxMoodz/KPP-Phantom"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg"><img alt="KPP-Phantom — Windows x64 kernel research: Ps/Ob callback enumeration and KPP-aware neutralisation." src="profile/cards/project-2-dark.svg" width="49%"></picture></a>
 </p>
 <p align="center">
-<a href="https://github.com/RetxMoodz"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg"><img alt="Windows Internals Lab — Hands-on research into Win32 APIs, PE structures, process isolation, and OS internals." src="profile/cards/project-3-dark.svg" width="49%"></picture></a>
-<a href="https://github.com/RetxMoodz"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-4-light.svg"><img alt="Pentesting &amp; Automation — Security assessment scripts, API diagnostics, and containerized Python backend tooling." src="profile/cards/project-4-dark.svg" width="49%"></picture></a>
+<a href="https://github.com/RetxMoodz/aeroring"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg"><img alt="aeroring — Ultra-low-latency zero-copy lock-free IPC telemetry bus for Windows internals." src="profile/cards/project-3-dark.svg" width="49%"></picture></a>
+<a href="https://github.com/RetxMoodz/ascii-studio"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-4-light.svg"><img alt="ASCII.STUDIO — Client-side real-time ASCII portrait studio with optics tuning and PNG export." src="profile/cards/project-4-dark.svg" width="49%"></picture></a>
 </p>
 
 <p align="center">

@@ -1,25 +1,25 @@
 {
   "username": "RetxMoodz",
   "headerName": "RET",
-  "role": "Web-Developer | Windows Internals Learner | Pentester",
+  "role": "Systems Developer | Windows Internals | Security Research",
   "location": "",
   "avatar": "profile/avatar.jpg",
   "about": [
     {
-      "message": "building full-stack web apps, APIs, and security tools",
+      "message": "shipping Open Ghost: Electron + OpenCode with WARP rotation",
       "date": "today"
     },
     {
-      "message": "exploring Windows internals, memory models, and Win32 APIs",
+      "message": "kernel research: Ps/Ob callbacks & KPP-aware experiments",
       "date": "this week"
     },
     {
-      "message": "practicing pentesting workflows and low-level Rust systems",
+      "message": "building aeroring, a lock-free zero-copy IPC telemetry bus",
       "date": "last week"
     },
     {
-      "message": "shipping TypeScript, React, and Python automation services",
-      "date": "Nov 2026"
+      "message": "shipped ASCII.STUDIO, a real-time ASCII portrait studio",
+      "date": "Dec 2026"
     },
     {
       "message": "init: web developer, Windows internals learner & pentester",
@@ -32,8 +32,7 @@
     { "name": "React", "slug": "react" },
     { "name": "Vite", "slug": "vite" },
     { "name": "Node.js", "slug": "nodedotjs" },
-    { "name": "Express", "slug": "express" },
-    { "name": "Tailwind CSS", "slug": "tailwindcss" },
+    { "name": "Electron", "slug": "electron" },
     { "name": "HTML5", "slug": "html5" },
     { "name": "Rust", "slug": "rust" },
     { "name": "Python", "slug": "python" },
@@ -42,36 +41,37 @@
     { "name": "Docker", "slug": "docker" },
     { "name": "Linux", "slug": "linux" },
     { "name": "Git", "slug": "git" },
-    { "name": "Windows", "slug": "windows" }
+    { "name": "Windows", "slug": "windows" },
+    { "name": "Cloudflare", "slug": "cloudflare" }
   ],
   "projects": [
     {
+      "name": "Open Ghost",
+      "url": "https://github.com/RetxMoodz/open-ghost",
+      "description": "Electron + OpenCode desktop workspace with automatic limit reset and WARP rotation.",
+      "language": "JavaScript",
+      "tags": ["Electron", "OpenCode", "WARP"]
+    },
+    {
+      "name": "KPP-Phantom",
+      "url": "https://github.com/RetxMoodz/KPP-Phantom",
+      "description": "Windows x64 kernel research: Ps/Ob callback enumeration and KPP-aware neutralisation.",
+      "language": "C",
+      "tags": ["Kernel", "Win64", "KPP"]
+    },
+    {
+      "name": "aeroring",
+      "url": "https://github.com/RetxMoodz/aeroring",
+      "description": "Ultra-low-latency zero-copy lock-free IPC telemetry bus for Windows internals.",
+      "language": "C++20 / Rust",
+      "tags": ["IPC", "Lock-free", "Zero-copy"]
+    },
+    {
       "name": "ASCII.STUDIO",
       "url": "https://github.com/RetxMoodz/ascii-studio",
-      "description": "Client-side real-time ASCII portrait studio with optics tuning, glyph ramps, and PNG export.",
+      "description": "Client-side real-time ASCII portrait studio with optics tuning and PNG export.",
       "language": "JavaScript",
       "tags": ["Canvas", "ASCII", "Darkroom"]
-    },
-    {
-      "name": "High-Speed Systems",
-      "url": "https://github.com/RetxMoodz",
-      "description": "Concurrent async networking, low-latency event pipelines, and native binaries written in Rust.",
-      "language": "Rust",
-      "tags": ["Tokio", "Async", "Native"]
-    },
-    {
-      "name": "Windows Internals Lab",
-      "url": "https://github.com/RetxMoodz",
-      "description": "Hands-on research into Win32 APIs, PE structures, process isolation, and OS internals.",
-      "language": "C++",
-      "tags": ["Win32", "Memory", "Internals"]
-    },
-    {
-      "name": "Pentesting & Automation",
-      "url": "https://github.com/RetxMoodz",
-      "description": "Security assessment scripts, API diagnostics, and containerized Python backend tooling.",
-      "language": "Python",
-      "tags": ["Security", "AsyncIO", "Docker"]
     }
   ],
   "links": [
